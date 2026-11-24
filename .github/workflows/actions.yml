@@ -33,6 +33,9 @@ jobs:
     runs-on: windows-2022
     needs: test
     if: startsWith(github.event.ref, 'refs/tags/v')
+    permissions:
+      id-token: write
+      contents: write
     steps:
       - uses: actions/checkout@v3
         with:
@@ -72,10 +75,17 @@ jobs:
           path: "**/*.nupkg"
           if-no-files-found: error
 
+      - name: NuGet login
+        id: nuget_login
+        uses: NuGet/login@v1
+        with:
+          # NuGet.org username of the user who created the Trusted Publishing policy.
+          user: svc_kontur
+
       - name: Publish NuGet
         run: dotnet nuget push "**/*.nupkg" --source https://api.nuget.org/v3/index.json --no-symbols --api-key $env:NUGET_API_KEY
         env:
-          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+          NUGET_API_KEY: ${{ steps.nuget_login.outputs.NUGET_API_KEY }}
 
       - name: Create release
         uses: softprops/action-gh-release@v1
