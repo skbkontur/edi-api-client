@@ -1,6 +1,7 @@
 ﻿using System;
 
 using SkbKontur.EdiApi.Client.Types.Internal.GoodItems;
+using SkbKontur.EdiApi.Client.Types.Organization;
 
 namespace SkbKontur.EdiApi.Client.Types.Internal.DocumentSpecificFields
 {
@@ -46,6 +47,8 @@ namespace SkbKontur.EdiApi.Client.Types.Internal.DocumentSpecificFields
         public CommonGoodItem[] GoodItems { get; set; }
 
         public string BaseIdOf1C { get; set; }
+
+        public ContactInformation BuyerOrderContact { get; set; }
 
         private decimal? ordersTotal;
         private decimal? ordersTaxableTotal;
