@@ -80,7 +80,7 @@ jobs:
         uses: NuGet/login@v1
         with:
           # NuGet.org username of the user who created the Trusted Publishing policy.
-          user: svc_kontur
+          user: ${{ secrets.NUGET_USER }}
 
       - name: Publish NuGet
         run: dotnet nuget push "**/*.nupkg" --source https://api.nuget.org/v3/index.json --no-symbols --api-key $env:NUGET_API_KEY
