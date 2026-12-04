@@ -31,6 +31,7 @@ jobs:
         run: dotnet jb cleanupcode ${{ env.SOLUTION_FILE }} --profile=CatalogueCleanup --verbosity=WARN && git diff --exit-code
   publish:
     runs-on: windows-2022
+    environment: production
     needs: test
     if: startsWith(github.event.ref, 'refs/tags/v')
     permissions:
