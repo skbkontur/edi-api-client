@@ -1,4 +1,7 @@
 # История изменений
+## v2.32.3 - 2026.12.15
+- Добавлено поле `BuyerOrderContact` в OrdersFields.
+
 ## v2.30.4 - 2026.11.19
 - Добавлено поле `BaseIdOf1C` в:
   - CoinvoicFields;
